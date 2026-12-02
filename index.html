@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>มาพิทักษ์กับอ้ายเจ (Cute Pastel Edition)</title>
+    <!-- โหลด Tailwind CSS และ Google Fonts ภาษาไทยสไตล์น่ารัก อ่านง่าย -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Nunito:wght@700;800;900&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ตั้งค่าฟอนต์และธีมหลักพาสเทลแสนน่ารัก */
+        :root {
+            --pastel-bg: #fff8fb;
+            --pastel-pink: #ff85b3;
+            --pastel-mint: #5ce1b8;
+            --pastel-sky: #6ec6ff;
+            --pastel-lavender: #b99aff;
+            --pastel-yellow: #ffd166;
+            --text-dark: #3b3355;
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: var(--pastel-bg);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 12% 20%, rgba(255, 182, 217, 0.35) 0%, transparent 32%),
+                radial-gradient(circle at 88% 18%, rgba(160, 231, 229, 0.38) 0%, transparent 34%),
+                radial-gradient(circle at 80% 85%, rgba(212, 187, 255, 0.35) 0%, transparent 35%),
+                radial-gradient(circle at 20% 85%, rgba(255, 229, 153, 0.35) 0%, transparent 30%),
+                radial-gradient(#f3d9e6 1.5px, transparent 1.5px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+        }
+
+        .font-cute {
+            font-family: 'Mali', cursive;
+        }
+
+        .font-num {
+            font-family: 'Nunito', sans-serif;
+        }
+
+        /* การ์ดพาสเทลขอบโค้งมนเงานุ่ม */
+        .kawaii-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            border: 3px solid #ffe0ee;
+            box-shadow: 0 12px 28px -6px rgba(255, 133, 179, 0.18), 0 4px 10px -2px rgba(100, 116, 139, 0.06);
+        }
+
+        /* การ์ดทักษะป้องกัน (Magic Guardian Cards) */
+        .magic-card {
+            transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+            background: linear-gradient(180deg, #ffffff 0%, #fff5fa 100%);
+            border: 3px solid #e6e0ff;
+            border-radius: 24px;
+            box-shadow: 0 8px 0 #dcd2ff, 0 12px 20px rgba(139, 92, 246, 0.12);
+        }
+
+        .magic-card:hover:not(:disabled) {
+            transform: translateY(-8px) scale(1.02);
+            border-color: #ff85b3;
+            background: linear-gradient(180deg, #ffffff 0%, #fff0f7 100%);
+            box-shadow: 0 12px 0 #ffb3d1, 0 18px 25px rgba(255, 133, 179, 0.25);
+        }
+
+        .magic-card:active:not(:disabled) {
+            transform: translateY(2px) scale(0.98);
+            box-shadow: 0 4px 0 #ffb3d1;
+        }
+
+        /* ปุ่มเด้งดึ๋งน่ารัก (Bouncy Button) */
+        .btn-kawaii {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border-radius: 20px;
+        }
+        .btn-kawaii:hover {
+            transform: translateY(-3px) scale(1.02);
+        }
+        .btn-kawaii:active {
+            transform: translateY(3px) scale(0.98);
+        }
+
+        /* แอนิเมชันมอนสเตอร์เด้งดึ๋ง */
+        @keyframes cuteBounce {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-9px) rotate(2deg); }
+        }
+        .monster-bounce {
+            animation: cuteBounce 2.6s ease-in-out infinite;
+        }
+
+        /* แอนิเมชันสั่นเบาๆ เมื่อโดนป่วน */
+        @keyframes cuteShake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-7px) rotate(-1deg); }
+            40%, 80% { transform: translateX(7px) rotate(1deg); }
+        }
+        .shake-damage {
+            animation: cuteShake 0.45s ease-in-out;
+        }
+
+        /* เอฟเฟกต์แฟลชสีชมพูเข้มเมื่อเสีย HP */
+        @keyframes damageFlash {
+            0% { background-color: rgba(255, 107, 139, 0.35); }
+            100% { background-color: transparent; }
+        }
+        .flash-pink {
+            animation: damageFlash 0.5s ease-out;
+        }
+
+        /* ปรับแต่ง Scrollbar พาสเทล */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff0f7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ffc2dc;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff85b3;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-pink-300 selection:text-white">
+
+    <!-- แถบควบคุมด้านบน -->
+    <header class="w-full max-w-6xl mx-auto px-4 pt-4 pb-1 flex justify-between items-center z-20">
+        <div class="flex items-center gap-2.5 bg-white/90 px-3.5 py-1.5 rounded-full border-2 border-pink-200 shadow-sm">
+            <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-pink-400 to-purple-400 flex items-center justify-center text-white text-base shadow-sm">
+                🛡️
+            </div>
+            <span class="font-cute font-bold text-pink-500 text-sm sm:text-base tracking-wide">มาพิทักษ์กับอ้ายเจ ✨</span>
+        </div>
+
+        <button id="soundToggleBtn" onclick="toggleSound()" class="btn-kawaii flex items-center gap-2 px-4 py-2 rounded-full bg-white border-2 border-sky-200 hover:border-sky-400 text-xs sm:text-sm font-semibold text-slate-600 shadow-sm cursor-pointer">
+            <span id="soundIcon" class="text-base">🎵</span>
+            <span id="soundText">เปิดเสียงน่ารัก</span>
+        </button>
+    </header>
+
+    <!-- พื้นที่หลักของเกม -->
+    <main id="appContainer" class="flex-grow flex items-center justify-center p-3 sm:p-6 w-full max-w-5xl mx-auto">
+
+        <!-- ==========================================
+             1. หน้าจอเริ่มต้น (START SCREEN)
+             ========================================== -->
+        <section id="startScreen" class="w-full max-w-3xl kawaii-card p-6 sm:p-10 text-center relative overflow-hidden">
+            <!-- ของตกแต่งมุมการ์ด -->
+            <div class="absolute -top-6 -left-6 w-24 h-24 rounded-full bg-pink-200/40 pointer-events-none"></div>
+            <div class="absolute -bottom-8 -right-8 w-32 h-32 rounded-full bg-sky-200/40 pointer-events-none"></div>
+
+            <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-purple-100 border-2 border-purple-200 text-purple-600 text-xs sm:text-sm font-semibold mb-4">
+                <span>🌸</span> วิชาคอมพิวเตอร์ ม.2 • ความปลอดภัยทางไซเบอร์ <span>🌸</span>
+            </div>
+            
+            <h1 class="text-3xl sm:text-5xl font-bold font-cute text-pink-500 mb-2 drop-shadow-sm">
+                มาพิทักษ์กับอ้ายเจ
+            </h1>
+            <h2 class="text-xl sm:text-2xl font-bold font-cute text-sky-500 mb-5">
+                ✨ ตะลุยปราบภัยโลกไซเบอร์ ✨
+            </h2>
+
+            <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto mb-7 leading-relaxed">
+                เหล่า <span class="text-pink-500 font-semibold">มอนสเตอร์ตัวป่วนไซเบอร์</span> ทั้ง 10 ด่านกำลังบุกเข้ามา! มาแปลงร่างเป็น <span class="text-purple-600 font-semibold">ผู้พิทักษ์ตัวน้อย</span> วิเคราะห์สถานการณ์อย่างใจเย็น แล้วเลือกใช้ <span class="text-emerald-600 font-semibold">การ์ดเวทมนตร์ป้องกัน</span> เพื่อปกป้องน้องเซิร์ฟเวอร์กันเถอะ!
+            </p>
+
+            <!-- กล่องสรุปกติกาพาสเทล -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-left mb-8">
+                <div class="bg-emerald-50/90 p-4 rounded-2xl border-2 border-emerald-200">
+                    <div class="text-emerald-600 font-bold text-base mb-1 flex items-center gap-1.5">
+                        <span>💖</span> พลังใจ Firewall 100
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">เลือกการ์ดผิดหรือหมดเวลาจะเสีย HP หากเหลือ 0 ต้องช่วยปลอบใจกู้ระบบฉุกเฉิน!</p>
+                </div>
+                <div class="bg-sky-50/90 p-4 rounded-2xl border-2 border-sky-200">
+                    <div class="text-sky-600 font-bold text-base mb-1 flex items-center gap-1.5">
+                        <span>⏰</span> เวลาคิด 45 วินาที/เทิร์น
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">มีเวลาอ่านวิเคราะห์จุใจ! ยิ่งตอบถูกไว ยิ่งได้โบนัสคะแนนเพิ่ม (สูงสุด 200 แต้ม)</p>
+                </div>
+                <div class="bg-pink-50/90 p-4 rounded-2xl border-2 border-pink-200">
+                    <div class="text-pink-600 font-bold text-base mb-1 flex items-center gap-1.5">
+                        <span>🔥</span> ด่าน 8-10 ดาเมจคูณสอง!
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">3 เทิร์นสุดท้ายมอนสเตอร์จะป่วนแรงขึ้น <strong class="text-pink-600">x2 เท่า</strong> ตั้งสติให้ดีนะ!</p>
+                </div>
+            </div>
+
+            <button onclick="startGame()" class="btn-kawaii w-full sm:w-auto px-10 py-4 bg-gradient-to-r from-pink-400 via-rose-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white font-cute font-bold text-lg sm:text-xl shadow-[0_6px_0_#d9468f,0_12px_20px_rgba(244,63,94,0.3)] cursor-pointer">
+                🎀 มาพิทักษ์กับอ้ายเจกันเลย! 🎀
+            </button>
+        </section>
+
+
+        <!-- ==========================================
+             2. หน้าจอเล่นเกมหลัก (GAMEPLAY SCREEN)
+             ========================================== -->
+        <section id="gameScreen" class="hidden w-full flex-col gap-4">
+            
+            <!-- แถบสถานะผู้เล่น (HUD พาสเทล) -->
+            <div class="kawaii-card p-3.5 sm:p-4 grid grid-cols-2 sm:grid-cols-12 gap-3 items-center">
+                
+                <!-- หลอดพลังชีวิต Firewall HP -->
+                <div class="col-span-2 sm:col-span-5">
+                    <div class="flex justify-between items-center text-xs sm:text-sm font-bold mb-1.5">
+                        <span class="text-pink-600 flex items-center gap-1">💖 พลัง FIREWALL HP</span>
+                        <span id="hpText" class="font-num text-emerald-600 font-extrabold text-sm sm:text-base">100 / 100</span>
+                    </div>
+                    <div class="w-full h-4 bg-pink-100 rounded-full overflow-hidden p-0.5 border-2 border-pink-200">
+                        <div id="hpBar" class="h-full bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full transition-all duration-500" style="width: 100%;"></div>
+                    </div>
+                </div>
+
+                <!-- ตัวนับเทิร์น -->
+                <div class="col-span-1 sm:col-span-3 text-center bg-purple-50 py-2 px-2 rounded-2xl border-2 border-purple-200">
+                    <div class="text-[11px] text-purple-500 font-semibold">ด่านที่ (TURN)</div>
+                    <div id="turnText" class="text-base sm:text-lg font-extrabold font-num text-purple-700">1 / 10</div>
+                </div>
+
+                <!-- คะแนนสะสม -->
+                <div class="col-span-1 sm:col-span-4 text-center sm:text-right bg-amber-50 sm:bg-transparent py-2 px-3 rounded-2xl border-2 border-amber-200 sm:border-none">
+                    <div class="text-[11px] text-amber-600 font-semibold">คะแนนสะสม (SCORE)</div>
+                    <div id="scoreText" class="text-lg sm:text-2xl font-extrabold font-num text-amber-500">0</div>
+                </div>
+            </div>
+
+            <!-- ป้ายแจ้งเตือน Double Damage (แสดงเฉพาะเทิร์น 8-10) -->
+            <div id="doubleDamageBanner" class="hidden bg-gradient-to-r from-rose-100 via-pink-100 to-rose-100 border-2 border-rose-300 rounded-2xl py-2.5 px-4 text-center shadow-sm">
+                <span class="text-rose-600 font-bold text-xs sm:text-sm">
+                    🚨 ระวังตัวด้วย! มอนสเตอร์โกรธจัด: พลังป่วนคูณสอง (DOUBLE DAMAGE x2) 🚨
+                </span>
+            </div>
+
+            <!-- พื้นที่มอนสเตอร์และสถานการณ์โจมตี -->
+            <div id="monsterBox" class="kawaii-card p-5 sm:p-6 relative overflow-hidden border-pink-200">
+                <!-- แถบเวลาด้านบนสุดของการ์ด -->
+                <div class="absolute top-0 left-0 w-full h-2 bg-sky-100">
+                    <div id="timerBar" class="h-full bg-gradient-to-r from-sky-400 to-indigo-400 transition-all duration-100 linear rounded-r-full" style="width: 100%;"></div>
+                </div>
+
+                <div class="flex flex-col md:flex-row items-center gap-5 pt-1">
+                    <!-- อวตารมอนสเตอร์ตัวป่วนสุดน่ารัก -->
+                    <div class="flex-shrink-0 flex flex-col items-center">
+                        <div class="relative">
+                            <div id="monsterAvatar" class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-gradient-to-br from-pink-100 via-purple-100 to-sky-100 border-4 border-white shadow-[0_8px_20px_rgba(255,133,179,0.28)] flex items-center justify-center text-5xl sm:text-6xl monster-bounce">
+                                👾
+                            </div>
+                            <span class="absolute -top-2 -right-2 bg-rose-400 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">ตัวป่วน!</span>
+                        </div>
+                        <div class="mt-2.5 px-3 py-1 rounded-full bg-rose-100 border border-rose-200 text-rose-600 text-xs font-bold">
+                            พลังป่วน: <span id="monsterDamageText" class="font-num">-25 HP</span>
+                        </div>
+                    </div>
+
+                    <!-- ข้อมูลสถานการณ์ -->
+                    <div class="flex-grow text-center md:text-left w-full">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <span id="monsterName" class="text-lg sm:text-2xl font-bold font-cute text-pink-600">
+                                มอนสเตอร์: อีเมลลวงโลก
+                            </span>
+                            <!-- นาฬิกานับถอยหลัง 45 วินาที -->
+                            <div id="timerBadge" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sky-100 border-2 border-sky-200 self-center sm:self-auto">
+                                <span class="text-base">⏰</span>
+                                <span id="timerText" class="font-num font-extrabold text-base sm:text-lg text-sky-600">45.0s</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-purple-50/90 to-pink-50/70 border-2 border-purple-100 rounded-2xl p-4 text-slate-700 text-sm sm:text-base leading-relaxed">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-purple-200/70 text-purple-700 font-semibold text-xs mb-1.5">
+                                💬 สถานการณ์ที่พบเจอ
+                            </span>
+                            <p id="scenarioText" class="font-medium">...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- พื้นที่เลือกการ์ดเวทมนตร์ป้องกัน -->
+            <div>
+                <div class="flex items-center justify-between mb-2.5 px-2">
+                    <span class="text-xs sm:text-sm font-bold text-purple-700 flex items-center gap-1.5">
+                        <span>🪄</span> เลือกการ์ดเวทมนตร์ป้องกัน 1 ใบเพื่อปราบมอนสเตอร์:
+                    </span>
+                    <span class="text-xs text-slate-500 hidden sm:inline">แตะที่การ์ดเพื่อร่ายเวทป้องกัน!</span>
+                </div>
+
+                <div id="cardsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
+                    <!-- การ์ดจะถูกสร้างด้วย JavaScript -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==========================================
+             3. หน้าต่างแจ้งผลหลังตอบแต่ละเทิร์น (FEEDBACK MODAL)
+             ========================================== -->
+        <div id="feedbackModal" class="hidden fixed inset-0 z-50 bg-purple-950/40 backdrop-blur-sm flex items-center justify-center p-4">
+            <div id="feedbackCard" class="w-full max-w-lg bg-white rounded-3xl p-6 sm:p-7 border-4 shadow-2xl transform transition-all">
+                <div class="text-center mb-4">
+                    <div id="feedbackIcon" class="text-6xl mb-2 monster-bounce inline-block">🛡️</div>
+                    <h3 id="feedbackTitle" class="text-2xl font-bold font-cute mb-1">ป้องกันสำเร็จ!</h3>
+                    <p id="feedbackSub" class="text-sm font-bold"></p>
+                </div>
+
+                <div class="bg-sky-50/90 border-2 border-sky-100 rounded-2xl p-4 mb-6 text-left">
+                    <div class="text-xs font-bold text-sky-600 mb-1 flex items-center gap-1">
+                        <span>💡</span> เคล็ดลับผู้พิทักษ์ไซเบอร์:
+                    </div>
+                    <p id="feedbackExplanation" class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                        คำอธิบาย...
+                    </p>
+                </div>
+
+                <button id="nextTurnBtn" onclick="handleNextStep()" class="btn-kawaii w-full py-3.5 font-cute font-bold text-base sm:text-lg text-white bg-gradient-to-r from-sky-400 to-blue-500 shadow-[0_5px_0_#0284c7] cursor-pointer">
+                    ไปด่านถัดไปกันเลย ➡️
+                </button>
+            </div>
+        </div>
+
+
+        <!-- ==========================================
+             4. โหมดกู้ระบบฉุกเฉินเมื่อ HP เหลือ 0 (CUTE RECOVERY MODE)
+             ========================================== -->
+        <div id="recoveryModal" class="hidden fixed inset-0 z-50 bg-pink-950/50 backdrop-blur-md flex items-center justify-center p-4">
+            <div class="w-full max-w-xl bg-white rounded-3xl p-6 sm:p-8 border-4 border-rose-300 shadow-2xl">
+                <div class="text-center mb-5">
+                    <div class="inline-block px-3.5 py-1 rounded-full bg-rose-100 border border-rose-300 text-rose-600 text-xs font-bold mb-2">
+                        🥺 แงงง! พลัง Firewall หมดแล้ว
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-bold font-cute text-rose-500 mb-1">
+                        ระบบงอแง! น้องเซิร์ฟเวอร์ต้องการกำลังใจ
+                    </h3>
+                    <p class="text-slate-600 text-xs sm:text-sm">
+                        ช่วยตอบคำถามให้ถูก <span class="text-emerald-600 font-bold">2 ข้อติดกัน</span> เพื่อปลอบใจน้องเซิร์ฟเวอร์และฟื้นพลังกลับมา <span class="text-emerald-600 font-bold">+50 HP</span> นะ!
+                    </p>
+                    <!-- ตัวบอกความคืบหน้าการกู้ระบบ -->
+                    <div class="flex justify-center gap-3 mt-3">
+                        <span id="recStep1" class="px-3.5 py-1.5 rounded-full bg-slate-100 border-2 border-slate-200 text-xs font-semibold text-slate-500">กำลังใจดวงที่ 1 🤍</span>
+                        <span id="recStep2" class="px-3.5 py-1.5 rounded-full bg-slate-100 border-2 border-slate-200 text-xs font-semibold text-slate-500">กำลังใจดวงที่ 2 🤍</span>
+                    </div>
+                </div>
+
+                <div class="bg-pink-50/80 border-2 border-pink-100 rounded-2xl p-4 mb-4">
+                    <p id="recoveryQuestionText" class="text-slate-800 font-semibold text-sm sm:text-base mb-4">
+                        คำถามกู้ระบบ...
+                    </p>
+                    <div id="recoveryOptions" class="flex flex-col gap-2.5">
+                        <!-- ตัวเลือกคำถามกู้ระบบ -->
+                    </div>
+                </div>
+
+                <p id="recoveryFeedbackMsg" class="text-center text-xs sm:text-sm font-bold h-5 text-rose-500"></p>
+            </div>
+        </div>
+
+
+        <!-- ==========================================
+             5. หน้าจอสรุปผลเมื่อจบเกม (END SCREEN)
+             ========================================== -->
+        <section id="endScreen" class="hidden w-full max-w-2xl kawaii-card p-6 sm:p-10 text-center">
+            <div id="endBadgeIcon" class="text-6xl sm:text-7xl mb-3 monster-bounce inline-block">👑</div>
+            <div class="inline-block px-3 py-1 rounded-full bg-pink-100 text-pink-600 text-xs font-bold mb-2">
+                ✨ MISSION COMPLETED! จบภารกิจทั้ง 10 ด่านแล้ว ✨
+            </div>
+            <h2 id="endRankTitle" class="text-2xl sm:text-3xl font-bold font-cute text-purple-700 mb-2">
+                สุดยอดผู้พิทักษ์ไซเบอร์
+            </h2>
+            <p id="endRankDesc" class="text-slate-600 text-sm sm:text-base mb-6">
+                คุณสามารถวิเคราะห์และรับมือภัยคุกคามออนไลน์ได้อย่างยอดเยี่ยม!
+            </p>
+
+            <!-- สถิติสรุป -->
+            <div class="grid grid-cols-3 gap-3 mb-6">
+                <div class="bg-amber-50 p-3 sm:p-4 rounded-2xl border-2 border-amber-200">
+                    <div class="text-xs font-semibold text-amber-700 mb-1">คะแนนรวม</div>
+                    <div id="finalScoreText" class="text-xl sm:text-3xl font-extrabold font-num text-amber-500">0</div>
+                </div>
+                <div class="bg-emerald-50 p-3 sm:p-4 rounded-2xl border-2 border-emerald-200">
+                    <div class="text-xs font-semibold text-emerald-700 mb-1">พลัง HP คงเหลือ</div>
+                    <div id="finalHpText" class="text-xl sm:text-3xl font-extrabold font-num text-emerald-500">100</div>
+                </div>
+                <div class="bg-sky-50 p-3 sm:p-4 rounded-2xl border-2 border-sky-200">
+                    <div class="text-xs font-semibold text-sky-700 mb-1">ปราบมอนสเตอร์ได้</div>
+                    <div id="finalCorrectText" class="text-xl sm:text-3xl font-extrabold font-num text-sky-500">10/10</div>
+                </div>
+            </div>
+
+            <!-- ส่วนทบทวนข้อที่ตอบผิด (ถ้ามี) -->
+            <div id="reviewMistakesBox" class="hidden text-left bg-rose-50/90 border-2 border-rose-200 rounded-2xl p-4 mb-6">
+                <h4 class="text-sm font-bold text-rose-600 mb-2 flex items-center gap-1.5">
+                    <span>📖</span> ทบทวนด่านที่พลาดไป (ไว้ฝึกฝนรอบหน้านะ!):
+                </h4>
+                <ul id="mistakesList" class="text-xs sm:text-sm text-slate-700 space-y-2 max-h-44 overflow-y-auto pr-1">
+                    <!-- รายการข้อที่ตอบผิด -->
+                </ul>
+            </div>
+
+            <button onclick="startGame()" class="btn-kawaii w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-500 hover:to-teal-500 text-white font-cute font-bold text-lg shadow-[0_6px_0_#0d9488] cursor-pointer">
+                🔄 เล่นใหม่อีกครั้ง (PLAY AGAIN)
+            </button>
+        </section>
+
+    </main>
+
+    <!-- ส่วนท้าย (Footer) -->
+    <footer class="w-full text-center py-3 text-xs text-slate-400">
+        สื่อการเรียนรู้วิชาคอมพิวเตอร์ ชั้นมัธยมศึกษาปีที่ 2 • มาพิทักษ์กับอ้ายเจ 🌸
+    </footer>
+
+    <!-- ==========================================
+         JAVASCRIPT LOGIC & CUTE WEB AUDIO SYNTHESIZER
+         ========================================== -->
+    <script>
+        // ------------------------------------------
+        // 1. ระบบเสียงสังเคราะห์โทนสดใสน่ารัก (Cute Web Audio API)
+        // ------------------------------------------
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('soundIcon');
+            const text = document.getElementById('soundText');
+            if (soundEnabled) {
+                icon.textContent = '🎵';
+                text.textContent = 'เปิดเสียงน่ารัก';
+                playTone(880, 'sine', 0.12, 0.12);
+            } else {
+                icon.textContent = '🔇';
+                text.textContent = 'ปิดเสียง';
+            }
+        }
+
+        function playTone(freq, type = 'sine', duration = 0.15, vol = 0.14) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                // ข้ามกรณีเบราว์เซอร์บล็อกเสียงก่อนคลิก
+            }
+        }
+
+        function playSoundEffect(effect) {
+            if (!soundEnabled) return;
+            if (effect === 'click') {
+                // เสียงป๊อปน่ารักๆ
+                playTone(784, 'sine', 0.08, 0.12);
+                setTimeout(() => playTone(1046.5, 'sine', 0.1, 0.1), 50);
+            } else if (effect === 'correct') {
+                // เมโลดี้กระดิ่งวิ้งๆ
+                playTone(659.25, 'sine', 0.12, 0.15); // E5
+                setTimeout(() => playTone(880, 'sine', 0.12, 0.15), 80); // A5
+                setTimeout(() => playTone(1174.66, 'sine', 0.25, 0.16), 160); // D6
+            } else if (effect === 'wrong') {
+                // เสียงงอแงนุ่มๆ ไม่ตกใจเกินไป
+                playTone(392, 'triangle', 0.18, 0.15); // G4
+                setTimeout(() => playTone(329.63, 'triangle', 0.28, 0.15), 140); // E4
+            } else if (effect === 'tick') {
+                playTone(1046.5, 'sine', 0.05, 0.06);
+            } else if (effect === 'alarm') {
+                playTone(587.33, 'triangle', 0.15, 0.14);
+                setTimeout(() => playTone(493.88, 'triangle', 0.2, 0.14), 160);
+            } else if (effect === 'win') {
+                const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+                notes.forEach((n, i) => setTimeout(() => playTone(n, 'sine', 0.25, 0.15), i * 100));
+            }
+        }
+
+        // ------------------------------------------
+        // 2. ฐานข้อมูลทั้ง 10 เทิร์น (มอนสเตอร์ การ์ด เฉลย และดาเมจ)
+        // ------------------------------------------
+        const TURN_DURATION = 45.0; // ปรับเวลาเป็น 45 วินาทีต่อเทิร์น
+
+        const gameTurns = [
+            {
+                turn: 1,
+                monsterName: "อีเมลลวงโลก (Phishing)",
+                avatar: "🎣",
+                scenario: "คุณได้รับอีเมลจากธนาคารแจ้งว่าบัญชีถูกระงับ ให้คลิกลิงก์ด่วนเพื่อกรอกรหัสผ่านยืนยันตัวตนภายใน 1 ชั่วโมง",
+                cards: [
+                    { id: "A", title: "การ์ดเปลี่ยนรหัสผ่าน", icon: "🔑", desc: "เปลี่ยนรหัสผ่านอีเมลทันที" },
+                    { id: "B", title: "การ์ดตรวจสอบ URL และไม่คลิกลิงก์", icon: "🔍", desc: "เช็กที่อยู่ผู้ส่งและไม่กดลิงก์แปลกปลอม" },
+                    { id: "C", title: "การ์ดสแกนไวรัส", icon: "🛡️", desc: "สั่งสแกนไวรัสทั้งเครื่อง" }
+                ],
+                correctId: "B",
+                baseDamage: 25,
+                isDouble: false,
+                explanation: "เป็นการโจมตีแบบ Phishing ที่เน้นสร้างความตื่นตระหนก ต้องตรวจสอบที่อยู่อีเมลผู้ส่งอย่างละเอียด และไม่กรอกข้อมูลส่วนตัวผ่านลิงก์ที่น่าสงสัย"
+            },
+            {
+                turn: 2,
+                monsterName: "ผู้ไม่หวังดีในแชตเกม",
+                avatar: "🎭",
+                scenario: "เพื่อนในเกมออนไลน์ที่เพิ่งรู้จักกัน 3 วัน ขอให้ส่งรูปถ่ายส่วนตัวและที่อยู่บ้านให้ เพื่อจะส่งของรางวัลในเกมไปให้",
+                cards: [
+                    { id: "A", title: "การ์ดตั้งค่าความเป็นส่วนตัวและบล็อก", icon: "🚫", desc: "ปฏิเสธการให้ข้อมูลและบล็อกผู้ใช้ทันที" },
+                    { id: "B", title: "การ์ดยืนยันตัวตนสองชั้น (2FA)", icon: "📲", desc: "เปิดระบบยืนยันตัวตนผ่าน SMS" },
+                    { id: "C", title: "การ์ดอัปเดตซอฟต์แวร์", icon: "⚙️", desc: "อัปเดตตัวเกมเป็นเวอร์ชันล่าสุด" }
+                ],
+                correctId: "A",
+                baseDamage: 25,
+                isDouble: false,
+                explanation: "เป็นภัยด้านการล่อลวงและละเมิดความเป็นส่วนตัว (Online Grooming/Privacy) ห้ามเปิดเผยข้อมูลส่วนบุคคล รูปภาพ หรือที่อยู่แก่คนแปลกหน้าในโลกออนไลน์"
+            },
+            {
+                turn: 3,
+                monsterName: "ไวรัสเรียกค่าไถ่ (Ransomware)",
+                avatar: "👾",
+                scenario: "จู่ ๆ ไฟล์งานทั้งหมดในคอมพิวเตอร์ก็เปิดไม่ได้ และมีหน้าต่างเด้งขึ้นมาให้โอนเงินบิตคอยน์เพื่อแลกกับรหัสปลดล็อกไฟล์",
+                cards: [
+                    { id: "A", title: "การ์ดรีสตาร์ตเครื่อง", icon: "🔄", desc: "กดปุ่มเปิด-ปิดเครื่องคอมพิวเตอร์ใหม่" },
+                    { id: "B", title: "การ์ดตัดการเชื่อมต่อเน็ตและกู้ไฟล์สำรอง", icon: "🔌", desc: "ถอดสาย LAN/ปิด Wi-Fi และใช้ไฟล์ Backup" },
+                    { id: "C", title: "การ์ดโอนเงินตามคำสั่ง", icon: "💸", desc: "รีบโอนเงินเพื่อเอาไฟล์งานคืน" }
+                ],
+                correctId: "B",
+                baseDamage: 30,
+                isDouble: false,
+                explanation: "เป็นการโจมตีของ Ransomware การตัดเน็ตทันทีจะช่วยหยุดการแพร่กระจายไปยังเครื่องอื่นในเครือข่าย และต้องใช้ไฟล์ที่สำรองไว้ (Backup) มาแทนที่โดยไม่โอนเงินให้โจร"
+            },
+            {
+                turn: 4,
+                monsterName: "รหัสผ่านสุดเดาง่าย",
+                avatar: "🔓",
+                scenario: "คุณตั้งรหัสผ่านเข้าอีเมลและเกมทุกอย่างเหมือนกันหมด โดยใช้เลขวันเดือนปีเกิดของตัวเอง (เช่น 15082555) เพราะจำง่ายดี",
+                cards: [
+                    { id: "A", title: "การ์ดตั้งรหัสผ่านซับซ้อนและไม่ซ้ำกัน", icon: "🔐", desc: "ใช้ตัวอักษรใหญ่-เล็ก ตัวเลข สัญลักษณ์ และแยกแต่ละบัญชี" },
+                    { id: "B", title: "การ์ดล้างประวัติการเข้าชมเว็บ", icon: "🧹", desc: "ลบ History ในเบราว์เซอร์" },
+                    { id: "C", title: "การ์ดเปลี่ยนภาพโปรไฟล์", icon: "🖼️", desc: "เปลี่ยนรูปโปรไฟล์ใหม่ไม่ให้ซ้ำใคร" }
+                ],
+                correctId: "A",
+                baseDamage: 20,
+                isDouble: false,
+                explanation: "การใช้ข้อมูลส่วนตัวและรหัสเดียวกับทุกบัญชีเสี่ยงต่อการถูกเดารหัส (Brute Force) และหากหลุดเพียง 1 บัญชี แฮกเกอร์จะเข้าถึงบัญชีอื่นได้ทั้งหมด"
+            },
+            {
+                turn: 5,
+                monsterName: "Wi-Fi ฟรีปริศนากลางห้าง",
+                avatar: "📡",
+                scenario: "ระหว่างนั่งรอเพื่อนในร้านกาแฟ คุณเห็นสัญญาณ Wi-Fi ชื่อ 'Free_Mall_VIP' ที่ไม่ต้องใส่รหัสผ่าน จึงรีบเชื่อมต่อเพื่อโอนเงินผ่านแอปธนาคารทันที",
+                cards: [
+                    { id: "A", title: "การ์ดเปิดโหมดเครื่องบิน", icon: "✈️", desc: "ตัดสัญญาณการสื่อสารชั่วคราว" },
+                    { id: "B", title: "การ์ดใช้อินเทอร์เน็ตมือถือ 4G/5G", icon: "📶", desc: "สลับไปใช้เน็ตมือถือส่วนตัวในการทำธุรกรรม" },
+                    { id: "C", title: "การ์ดเพิ่มความสว่างหน้าจอ", icon: "🔆", desc: "ปรับแสงหน้าจอให้มองเห็นตัวเลขชัดขึ้น" }
+                ],
+                correctId: "B",
+                baseDamage: 25,
+                isDouble: false,
+                explanation: "Wi-Fi สาธารณะที่ไม่มีรหัสผ่านเสี่ยงต่อการถูกดักจับข้อมูลกลางทาง (Man-in-the-Middle) การทำธุรกรรมทางการเงินหรือกรอกรหัสผ่านควรใช้เน็ตมือถือส่วนตัวเสมอ"
+            },
+            {
+                turn: 6,
+                monsterName: "โปรแกรมเถื่อนแถมของฝาก",
+                avatar: "🏴‍☠️",
+                scenario: "คุณต้องการใช้โปรแกรมตัดต่อวิดีโอแบบเสียเงินฟรี ๆ จึงไปดาวน์โหลดไฟล์ 'Crack' จากเว็บไซต์แจกโปรแกรมเถื่อนมาติดตั้งในเครื่อง",
+                cards: [
+                    { id: "A", title: "การ์ดใช้ซอฟต์แวร์ลิขสิทธิ์หรือโอเพนซอร์ส", icon: "✅", desc: "เลือกใช้โปรแกรมแท้หรือซอฟต์แวร์ฟรีที่ถูกลิขสิทธิ์" },
+                    { id: "B", title: "การ์ดปิดเสียงลำโพงคอมพิวเตอร์", icon: "🔇", desc: "ปิดเสียงเพื่อไม่ให้ไวรัสส่งเสียงรบกวน" },
+                    { id: "C", title: "การ์ดลบไอคอนโปรแกรมหน้าจอ", icon: "🗑️", desc: "ย้ายไอคอนลงถังขยะบนหน้า Desktop" }
+                ],
+                correctId: "A",
+                baseDamage: 25,
+                isDouble: false,
+                explanation: "ไฟล์ Crack มักแฝงมัลแวร์ประเภท Trojan หรือ Spyware ที่แอบขโมยรหัสผ่านและข้อมูลในเครื่อง ควรใช้โปรแกรมถูกลิขสิทธิ์หรือซอฟต์แวร์ฟรี (Open Source) ที่ปลอดภัย"
+            },
+            {
+                turn: 7,
+                monsterName: "ข่าวลือชวนแชร์ (Fake News)",
+                avatar: "📢",
+                scenario: "เพื่อนส่งต่อข้อความในแชตกลุ่มว่า 'ด่วน! รัฐบาลแจกเงินดิจิทัล 5,000 บาท แค่แชร์โพสต์นี้ให้ครบ 10 กลุ่ม' คุณกำลังจะกดแชร์ต่อ",
+                cards: [
+                    { id: "A", title: "การ์ดกดไลก์และคอมเมนต์ขอบคุณ", icon: "👍", desc: "กดถูกใจเพื่อรับสิทธิ์ตามข้อความ" },
+                    { id: "B", title: "การ์ดตรวจสอบแหล่งที่มาและไม่แชร์ต่อ", icon: "🧐", desc: "เช็กข้อมูลจากเว็บทางการของหน่วยงานและหยุดแชร์" },
+                    { id: "C", title: "การ์ดแคปหน้าจอส่งให้เพื่อนเพิ่ม", icon: "📸", desc: "บันทึกรูปภาพส่งต่อในแชตส่วนตัว" }
+                ],
+                correctId: "B",
+                baseDamage: 20,
+                isDouble: false,
+                explanation: "เป็นข่าวปลอม (Fake News) ที่ใช้ผลประโยชน์หลอกล่อให้เกิดการแชร์เป็นวงกว้างหรือดักเก็บข้อมูล ต้องเช็กจากเว็บไซต์ทางการของหน่วยงานนั้นก่อนเสมอ"
+            },
+            {
+                turn: 8,
+                monsterName: "นักสืบคีย์บอร์ด (Cyberbully)",
+                avatar: "💢",
+                scenario: "มีคนโพสต์รูปหลุดของเพื่อนร่วมห้องลงในกลุ่มโซเชียล พร้อมเขียนข้อความด่าทออย่างรุนแรง และชวนให้คนอื่นเข้ามาคอมเมนต์ล้อเลียน",
+                cards: [
+                    { id: "A", title: "การ์ดคอมเมนต์ด่ากลับเพื่อปกป้องเพื่อน", icon: "🤬", desc: "พิมพ์ตอบโต้ด้วยคำหยาบคายทันที" },
+                    { id: "B", title: "การ์ดกดแชร์โพสต์เพื่อประจานคนโพสต์", icon: "🔁", desc: "แชร์ต่อให้คนอื่นเห็นความผิดของผู้โพสต์" },
+                    { id: "C", title: "การ์ดเก็บหลักฐาน แจ้งผู้ใหญ่ และกด Report", icon: "📸", desc: "แคปหน้าจอ รายงานโพสต์ และปรึกษาครู/ผู้ปกครอง" }
+                ],
+                correctId: "C",
+                baseDamage: 20, // x2 = 40
+                isDouble: true,
+                explanation: "การตอบโต้ด้วยอารมณ์หรือแชร์ต่อจะทำให้เรื่องบานปลายและอาจผิดกฎหมายหมิ่นประมาท ควรแคปหน้าจอเก็บหลักฐาน รายงานโพสต์ (Report) และแจ้งครูหรือผู้ปกครอง"
+            },
+            {
+                turn: 9,
+                monsterName: "ผู้บุกรุกบัญชีโซเชียล",
+                avatar: "🥷",
+                scenario: "มีแจ้งเตือนส่งมาทางอีเมลว่า 'มีการเข้าสู่ระบบบัญชีโซเชียลของคุณจากอุปกรณ์ที่ไม่รู้จักในต่างประเทศ' ทั้งที่คุณไม่ได้เป็นคนกดเข้าใช้งาน",
+                cards: [
+                    { id: "A", title: "การ์ดเปลี่ยนรหัสผ่านและเปิดใช้ 2FA", icon: "🛡️", desc: "เปลี่ยนรหัสใหม่ กดออกจากทุกอุปกรณ์ และเปิด 2FA" },
+                    { id: "B", title: "การ์ดลบบัญชีโซเชียลทิ้งถาวร", icon: "💣", desc: "ลบบัญชีทิ้งทันทีโดยไม่ตรวจสอบ" },
+                    { id: "C", title: "การ์ดปิดเครื่องโทรศัพท์ทิ้งไว้ 1 วัน", icon: "📴", desc: "ปิดมือถือเพื่อให้แฮกเกอร์หลุดออกไปเอง" }
+                ],
+                correctId: "A",
+                baseDamage: 20, // x2 = 40
+                isDouble: true,
+                explanation: "บัญชีของคุณอาจถูกรั่วไหลรหัสผ่าน ต้องรีบเปลี่ยนรหัสใหม่ทันที กดออกจากระบบทุกอุปกรณ์ (Log out of all devices) และเปิดการยืนยันตัวตนสองชั้น (2FA)"
+            },
+            {
+                turn: 10,
+                monsterName: "บอสใหญ่: พายุข้อมูลรั่วไหล (Data Breach)",
+                avatar: "🐉",
+                scenario: "เว็บไซต์ร้านค้าออนไลน์ที่คุณเคยสมัครสมาชิกถูกแฮกข้อมูล ทำให้ทั้งชื่อ อีเมล เบอร์โทร และรหัสผ่านของลูกค้าหลุดออกไปสู่ตลาดมืด",
+                cards: [
+                    { id: "A", title: "การ์ดสร้างบัญชีใหม่ด้วยอีเมลเดิม", icon: "🆕", desc: "สมัครสมาชิกเว็บเดิมซ้ำอีกครั้ง" },
+                    { id: "B", title: "การ์ดเปลี่ยนรหัสผ่านทุกบัญชีที่เชื่อมโยงและระวังสายมิจฉาชีพ", icon: "🚨", desc: "เปลี่ยนรหัสบัญชีที่เกี่ยวข้องทั้งหมดและระวังแก๊งคอลเซ็นเตอร์" },
+                    { id: "C", title: "การ์ดฟ้องร้องเว็บไซต์ด้วยตัวเองทันที", icon: "⚖️", desc: "เดินทางไปศาลเพื่อฟ้องร้องด้วยตนเอง" }
+                ],
+                correctId: "B",
+                baseDamage: 25, // x2 = 50
+                isDouble: true,
+                explanation: "เมื่อเกิด Data Breach มิจฉาชีพจะนำข้อมูลไปสวมรอย (เช่น แก๊งคอลเซ็นเตอร์) หรือสุ่มเข้าบัญชีอื่น ผู้ใช้ต้องรีบเปลี่ยนรหัสผ่านบัญชีที่เกี่ยวข้องทั้งหมดและระวังการติดต่อแปลกปลอม"
+            }
+        ];
+
+        // ------------------------------------------
+        // 3. คลังคำถามโหมดกู้ระบบฉุกเฉิน (Cute Recovery Mode)
+        // ------------------------------------------
+        const recoveryQuestions = [
+            {
+                q: "สัญลักษณ์รูป 'แม่กุญแจ' และคำว่า 'HTTPS://' หน้าชื่อเว็บไซต์ หมายความว่าอย่างไร?",
+                options: [
+                    "เว็บไซต์นี้มีการเข้ารหัสข้อมูลระหว่างส่ง ปลอดภัยกว่า HTTP",
+                    "เว็บไซต์นี้ห้ามไม่ให้ใครเข้าชมเด็ดขาด",
+                    "เว็บไซต์นี้สามารถดาวน์โหลดเกมฟรีได้ทุกเกม"
+                ],
+                correct: 0
+            },
+            {
+                q: "ข้อใดคือพฤติกรรม 'รอยเท้าดิจิทัล' (Digital Footprint) ที่ปลอดภัยและเหมาะสม?",
+                options: [
+                    "โพสต์เลขบัตรประชาชนลงในสตอรี่เพื่ออวดเพื่อน",
+                    "คิดและตรวจสอบผลกระทบก่อนโพสต์หรือคอมเมนต์ทุกครั้ง",
+                    "ตั้งรหัสผ่านว่า '123456' เพื่อให้เพื่อนช่วยเข้าบัญชีได้"
+                ],
+                correct: 1
+            },
+            {
+                q: "การยืนยันตัวตนสองชั้น (2FA) ช่วยป้องกันบัญชีของเราได้อย่างไร?",
+                options: [
+                    "ช่วยเพิ่มความเร็วอินเทอร์เน็ตให้แรงขึ้น 2 เท่า",
+                    "แม้แฮกเกอร์จะรู้รหัสผ่าน แต่ก็เข้าไม่ได้หากไม่มีรหัส OTP หรืออุปกรณ์ยืนยันชั้นที่ 2",
+                    "ช่วยลบรูปภาพเก่า ๆ ในเครื่องให้อัตโนมัติ"
+                ],
+                correct: 1
+            },
+            {
+                q: "หากได้รับโทรศัพท์อ้างว่าเป็นตำรวจ แจ้งว่าคุณมีส่วนพัวพันคดีฟอกเงินและให้โอนเงินไปตรวจสอบ ควรทำอย่างไร?",
+                options: [
+                    "รีบโอนเงินทั้งหมดเพื่อแสดงความบริสุทธิ์ใจ",
+                    "บอกเลขบัญชีและรหัส ATM ให้เจ้าหน้าที่ตรวจสอบ",
+                    "วางสายทันที เพราะเจ้าหน้าที่รัฐไม่มีนโยบายให้โอนเงินตรวจสอบทางโทรศัพท์"
+                ],
+                correct: 2
+            }
+        ];
+
+        // ------------------------------------------
+        // 4. ตัวแปรสถานะเกม (Game State)
+        // ------------------------------------------
+        let currentTurnIndex = 0;
+        let hp = 100;
+        let score = 0;
+        let correctCount = 0;
+        let timeLeft = TURN_DURATION;
+        let timerInterval = null;
+        let isAnswering = false;
+        let missedTurns = []; // เก็บสถิติข้อที่ตอบผิดเพื่อทบทวนท้ายเกม
+
+        // ตัวแปรโหมดกู้ระบบ
+        let recoveryStreak = 0;
+        let usedRecoveryIndices = [];
+
+        // ------------------------------------------
+        // 5. ฟังก์ชันควบคุมการไหลของเกม
+        // ------------------------------------------
+        function startGame() {
+            initAudio();
+            playSoundEffect('click');
+            clearInterval(timerInterval); // ล้างตัวจับเวลาเก่าที่อาจค้างอยู่
+
+            // รีเซ็ตค่าเริ่มต้น
+            currentTurnIndex = 0;
+            hp = 100;
+            score = 0;
+            correctCount = 0;
+            missedTurns = [];
+            recoveryStreak = 0;
+            usedRecoveryIndices = [];
+            isAnswering = false;
+
+            // สลับหน้าจอ
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('endScreen').classList.add('hidden');
+            document.getElementById('feedbackModal').classList.add('hidden');
+            document.getElementById('recoveryModal').classList.add('hidden');
+            
+            const gameScreen = document.getElementById('gameScreen');
+            gameScreen.classList.remove('hidden');
+            gameScreen.classList.add('flex');
+
+            updateHUD();
+            loadTurn(currentTurnIndex);
+        }
+
+        function updateHUD() {
+            const hpText = document.getElementById('hpText');
+            const hpBar = document.getElementById('hpBar');
+            hpText.textContent = `${hp} / 100`;
+            hpBar.style.width = `${Math.max(0, hp)}%`;
+
+            hpBar.className = "h-full rounded-full transition-all duration-500";
+            hpText.classList.remove('text-emerald-600', 'text-amber-500', 'text-rose-500');
+
+            if (hp > 50) {
+                hpBar.classList.add('bg-gradient-to-r', 'from-emerald-400', 'to-teal-400');
+                hpText.classList.add('text-emerald-600');
+            } else if (hp > 25) {
+                hpBar.classList.add('bg-gradient-to-r', 'from-amber-400', 'to-yellow-400');
+                hpText.classList.add('text-amber-500');
+            } else {
+                hpBar.classList.add('bg-gradient-to-r', 'from-rose-400', 'to-pink-500');
+                hpText.classList.add('text-rose-500');
+            }
+
+            document.getElementById('turnText').textContent = `${currentTurnIndex + 1} / ${gameTurns.length}`;
+            document.getElementById('scoreText').textContent = score.toLocaleString();
+        }
+
+        function loadTurn(index) {
+            if (index < 0 || index >= gameTurns.length) {
+                endGame();
+                return;
+            }
+            isAnswering = true;
+            const turnData = gameTurns[index];
+            updateHUD();
+
+            // แสดง/ซ่อน ป้าย Double Damage
+            const ddBanner = document.getElementById('doubleDamageBanner');
+            if (turnData.isDouble) {
+                ddBanner.classList.remove('hidden');
+            } else {
+                ddBanner.classList.add('hidden');
+            }
+
+            // แสดงข้อมูลมอนสเตอร์
+            document.getElementById('monsterAvatar').textContent = turnData.avatar;
+            document.getElementById('monsterName').textContent = `มอนสเตอร์: ${turnData.monsterName}`;
+            document.getElementById('scenarioText').textContent = turnData.scenario;
+
+            const actualDamage = turnData.isDouble ? turnData.baseDamage * 2 : turnData.baseDamage;
+            document.getElementById('monsterDamageText').textContent = `-${actualDamage} HP`;
+
+            // สร้างการ์ดตัวเลือก 3 ใบสไตล์การ์ดเวทมนตร์พาสเทล
+            const cardsContainer = document.getElementById('cardsContainer');
+            cardsContainer.innerHTML = '';
+
+            turnData.cards.forEach(card => {
+                const btn = document.createElement('button');
+                btn.className = "magic-card text-left p-4 sm:p-5 flex flex-col justify-between cursor-pointer group relative overflow-hidden";
+                btn.onclick = () => selectCard(card.id);
+
+                btn.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-9 h-9 rounded-full bg-purple-100 border-2 border-purple-200 text-purple-600 font-num font-extrabold flex items-center justify-center group-hover:bg-pink-400 group-hover:border-pink-400 group-hover:text-white transition">
+                                ${card.id}
+                            </span>
+                            <span class="text-3xl sm:text-4xl transform group-hover:scale-110 transition">${card.icon}</span>
+                        </div>
+                        <h4 class="text-base sm:text-lg font-bold text-slate-800 group-hover:text-pink-600 transition mb-1.5 leading-snug">
+                            ${card.title}
+                        </h4>
+                        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                            ${card.desc}
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-2.5 border-t border-pink-100 flex items-center justify-between text-xs font-bold text-purple-400 group-hover:text-pink-500">
+                        <span>เลือกการ์ดใบนี้</span>
+                        <span>✨ ใช้เวทป้องกัน</span>
+                    </div>
+                `;
+                cardsContainer.appendChild(btn);
+            });
+
+            // เริ่มตัวจับเวลา 45 วินาที
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timeLeft = TURN_DURATION;
+            let lastSecond = Math.ceil(TURN_DURATION);
+            updateTimerUI();
+
+            timerInterval = setInterval(() => {
+                // หยุดนับเวลาทันทีหากไม่ได้อยู่ในสถานะรอคำตอบ
+                if (!isAnswering) {
+                    clearInterval(timerInterval);
+                    return;
+                }
+
+                timeLeft -= 0.1;
+                if (timeLeft <= 0) {
+                    timeLeft = 0;
+                    updateTimerUI();
+                    clearInterval(timerInterval);
+                    handleTimeout();
+                } else {
+                    updateTimerUI();
+                    // ส่งเสียงเตือนน่ารักๆ ช่วง 10 วินาทีสุดท้าย
+                    const currentSec = Math.ceil(timeLeft);
+                    if (currentSec <= 10 && currentSec !== lastSecond) {
+                        lastSecond = currentSec;
+                        playSoundEffect('tick');
+                    }
+                }
+            }, 100);
+        }
+
+        function updateTimerUI() {
+            const timerText = document.getElementById('timerText');
+            const timerBar = document.getElementById('timerBar');
+            const timerBadge = document.getElementById('timerBadge');
+            
+            timerText.textContent = `${timeLeft.toFixed(1)}s`;
+            const percent = (timeLeft / TURN_DURATION) * 100;
+            timerBar.style.width = `${percent}%`;
+
+            if (timeLeft <= 10) {
+                timerText.classList.remove('text-sky-600');
+                timerText.classList.add('text-rose-600');
+                timerBadge.classList.remove('bg-sky-100', 'border-sky-200');
+                timerBadge.classList.add('bg-rose-100', 'border-rose-300');
+                timerBar.className = "h-full bg-gradient-to-r from-rose-400 to-pink-500 transition-all duration-100 linear rounded-r-full";
+            } else {
+                timerText.classList.add('text-sky-600');
+                timerText.classList.remove('text-rose-600');
+                timerBadge.classList.add('bg-sky-100', 'border-sky-200');
+                timerBadge.classList.remove('bg-rose-100', 'border-rose-300');
+                timerBar.className = "h-full bg-gradient-to-r from-sky-400 to-indigo-400 transition-all duration-100 linear rounded-r-full";
+            }
+        }
+
+        function disableCards() {
+            const buttons = document.querySelectorAll('#cardsContainer button');
+            buttons.forEach(b => b.disabled = true);
+        }
+
+        function selectCard(selectedId) {
+            if (!isAnswering) return;
+            isAnswering = false;
+            clearInterval(timerInterval);
+            disableCards();
+
+            const turnData = gameTurns[currentTurnIndex];
+            if (!turnData) return;
+            const isCorrect = (selectedId === turnData.correctId);
+
+            if (isCorrect) {
+                playSoundEffect('correct');
+                correctCount++;
+                // คำนวณคะแนน: พื้นฐาน 100 + โบนัสความเร็วสูงสุด 100 (รวม 100-200 คะแนน)
+                const speedBonus = Math.round((timeLeft / TURN_DURATION) * 100);
+                const earnedPoints = 100 + speedBonus;
+                score += earnedPoints;
+                updateHUD();
+
+                showFeedback(
+                    true,
+                    "เย้! ป้องกันสำเร็จแล้ว ✨",
+                    `+${earnedPoints} คะแนน (โบนัสความไว +${speedBonus})`,
+                    turnData.explanation
+                );
+            } else {
+                applyDamage(turnData, "อุ๊ย! เลือกการ์ดผิดประเภทซะแล้ว");
+            }
+        }
+
+        function handleTimeout() {
+            if (!isAnswering) return;
+            isAnswering = false;
+            clearInterval(timerInterval);
+            disableCards();
+
+            const turnData = gameTurns[currentTurnIndex];
+            if (!turnData) return;
+            applyDamage(turnData, "หมดเวลาแล้ว! มอนสเตอร์แอบป่วนสำเร็จ");
+        }
+
+        function applyDamage(turnData, reasonTitle) {
+            if (!turnData) return;
+            playSoundEffect('wrong');
+            const damage = turnData.isDouble ? turnData.baseDamage * 2 : turnData.baseDamage;
+            hp = Math.max(0, hp - damage);
+            updateHUD();
+
+            // บันทึกข้อที่พลาดไว้ทบทวนท้ายเกม
+            const correctCard = turnData.cards.find(c => c.id === turnData.correctId);
+            missedTurns.push({
+                turn: turnData.turn,
+                monster: turnData.monsterName,
+                correctAnswer: `${correctCard.id}. ${correctCard.title}`
+            });
+
+            // เอฟเฟกต์สั่นและแฟลชชมพู
+            const monsterBox = document.getElementById('monsterBox');
+            monsterBox.classList.add('shake-damage');
+            document.body.classList.add('flash-pink');
+            setTimeout(() => {
+                monsterBox.classList.remove('shake-damage');
+                document.body.classList.remove('flash-pink');
+            }, 500);
+
+            const fullExplanation = `การ์ดที่ถูกต้องคือ [${correctCard.id}. ${correctCard.title}] — ${turnData.explanation}`;
+
+            showFeedback(
+                false,
+                reasonTitle,
+                `พลัง Firewall ลดลง -${damage} HP ${turnData.isDouble ? '(โดนคูณสอง!)' : ''}`,
+                fullExplanation
+            );
+        }
+
+        function showFeedback(isSuccess, title, subtitle, explanation) {
+            const modal = document.getElementById('feedbackModal');
+            const card = document.getElementById('feedbackCard');
+            const icon = document.getElementById('feedbackIcon');
+            const titleEl = document.getElementById('feedbackTitle');
+            const subEl = document.getElementById('feedbackSub');
+            const expEl = document.getElementById('feedbackExplanation');
+            const nextBtn = document.getElementById('nextTurnBtn');
+
+            card.classList.remove('border-emerald-300', 'border-rose-300');
+            titleEl.classList.remove('text-emerald-600', 'text-rose-500');
+            subEl.classList.remove('text-emerald-500', 'text-rose-500');
+
+            if (isSuccess) {
+                card.classList.add('border-emerald-300');
+                icon.textContent = '🌟';
+                titleEl.textContent = title;
+                titleEl.classList.add('text-emerald-600');
+                subEl.textContent = subtitle;
+                subEl.classList.add('text-emerald-500');
+            } else {
+                card.classList.add('border-rose-300');
+                icon.textContent = '💦';
+                titleEl.textContent = title;
+                titleEl.classList.add('text-rose-500');
+                subEl.textContent = subtitle;
+                subEl.classList.add('text-rose-500');
+            }
+
+            expEl.textContent = explanation;
+
+            // ปรับข้อความปุ่มถัดไปตามสถานการณ์
+            if (hp <= 0) {
+                nextBtn.textContent = "🥺 ไปปลอบใจน้องเซิร์ฟเวอร์ (กู้ระบบ)";
+                nextBtn.className = "btn-kawaii w-full py-3.5 font-cute font-bold text-base sm:text-lg text-white bg-gradient-to-r from-rose-400 to-pink-500 shadow-[0_5px_0_#e11d48] cursor-pointer";
+            } else if (currentTurnIndex >= gameTurns.length - 1) {
+                nextBtn.textContent = "🏆 ดูสรุปผลการพิทักษ์โลกไซเบอร์";
+                nextBtn.className = "btn-kawaii w-full py-3.5 font-cute font-bold text-base sm:text-lg text-white bg-gradient-to-r from-amber-400 to-orange-400 shadow-[0_5px_0_#d97706] cursor-pointer";
+            } else {
+                nextBtn.textContent = `ไปด่านที่ ${currentTurnIndex + 2} กันต่อเลย ➡️`;
+                nextBtn.className = "btn-kawaii w-full py-3.5 font-cute font-bold text-base sm:text-lg text-white bg-gradient-to-r from-sky-400 to-indigo-400 shadow-[0_5px_0_#0284c7] cursor-pointer";
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function handleNextStep() {
+            playSoundEffect('click');
+            document.getElementById('feedbackModal').classList.add('hidden');
+
+            if (hp <= 0) {
+                startRecoveryMode();
+                return;
+            }
+
+            currentTurnIndex++;
+            if (currentTurnIndex < gameTurns.length) {
+                loadTurn(currentTurnIndex);
+            } else {
+                endGame();
+            }
+        }
+
+        // ------------------------------------------
+        // 6. ระบบกู้ระบบฉุกเฉิน (Cute Recovery Mode)
+        // ------------------------------------------
+        function startRecoveryMode() {
+            playSoundEffect('alarm');
+            recoveryStreak = 0;
+            updateRecoveryStepsUI();
+            document.getElementById('recoveryFeedbackMsg').textContent = "";
+            document.getElementById('recoveryModal').classList.remove('hidden');
+            loadRecoveryQuestion();
+        }
+
+        function updateRecoveryStepsUI() {
+            const s1 = document.getElementById('recStep1');
+            const s2 = document.getElementById('recStep2');
+
+            if (recoveryStreak >= 1) {
+                s1.textContent = "กำลังใจดวงที่ 1 💖";
+                s1.className = "px-3.5 py-1.5 rounded-full bg-emerald-100 border-2 border-emerald-300 text-xs text-emerald-700 font-bold";
+            } else {
+                s1.textContent = "กำลังใจดวงที่ 1 🤍";
+                s1.className = "px-3.5 py-1.5 rounded-full bg-slate-100 border-2 border-slate-200 text-xs text-slate-500 font-semibold";
+            }
+
+            if (recoveryStreak >= 2) {
+                s2.textContent = "กำลังใจดวงที่ 2 💖";
+                s2.className = "px-3.5 py-1.5 rounded-full bg-emerald-100 border-2 border-emerald-300 text-xs text-emerald-700 font-bold";
+            } else {
+                s2.textContent = "กำลังใจดวงที่ 2 🤍";
+                s2.className = "px-3.5 py-1.5 rounded-full bg-slate-100 border-2 border-slate-200 text-xs text-slate-500 font-semibold";
+            }
+        }
+
+        function loadRecoveryQuestion() {
+            if (usedRecoveryIndices.length >= recoveryQuestions.length) {
+                usedRecoveryIndices = [];
+            }
+            let randIdx;
+            do {
+                randIdx = Math.floor(Math.random() * recoveryQuestions.length);
+            } while (usedRecoveryIndices.includes(randIdx));
+            usedRecoveryIndices.push(randIdx);
+
+            const qData = recoveryQuestions[randIdx];
+            document.getElementById('recoveryQuestionText').textContent = `ข้อที่ ${recoveryStreak + 1}/2: ${qData.q}`;
+
+            const optContainer = document.getElementById('recoveryOptions');
+            optContainer.innerHTML = '';
+
+            qData.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-3.5 rounded-2xl bg-white hover:bg-sky-50 border-2 border-pink-200 hover:border-sky-400 text-sm font-medium text-slate-700 transition cursor-pointer shadow-sm";
+                btn.textContent = `${idx + 1}. ${optText}`;
+                btn.onclick = () => checkRecoveryAnswer(idx === qData.correct);
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function checkRecoveryAnswer(isCorrect) {
+            const msgEl = document.getElementById('recoveryFeedbackMsg');
+
+            if (isCorrect) {
+                playSoundEffect('correct');
+                recoveryStreak++;
+                updateRecoveryStepsUI();
+
+                if (recoveryStreak >= 2) {
+                    msgEl.textContent = "เย้! น้องเซิร์ฟเวอร์หายงอแงแล้ว ฟื้นพลัง +50 HP ✨";
+                    msgEl.className = "text-center text-xs sm:text-sm font-bold h-5 text-emerald-600";
+
+                    setTimeout(() => {
+                        document.getElementById('recoveryModal').classList.add('hidden');
+                        hp = 50;
+                        updateHUD();
+
+                        currentTurnIndex++;
+                        if (currentTurnIndex < gameTurns.length) {
+                            loadTurn(currentTurnIndex);
+                        } else {
+                            endGame();
+                        }
+                    }, 1100);
+                } else {
+                    msgEl.textContent = "เก่งมาก! ขออีก 1 ข้อเพื่อปลอบใจน้องให้สำเร็จนะ 💖";
+                    msgEl.className = "text-center text-xs sm:text-sm font-bold h-5 text-emerald-600";
+                    setTimeout(loadRecoveryQuestion, 750);
+                }
+            } else {
+                playSoundEffect('wrong');
+                recoveryStreak = 0;
+                updateRecoveryStepsUI();
+                msgEl.textContent = "ยังไม่ใช่จ้า! กำลังใจรีเซ็ต ลองตอบให้ถูก 2 ข้อติดกันใหม่นะ 🥺";
+                msgEl.className = "text-center text-xs sm:text-sm font-bold h-5 text-rose-500";
+                setTimeout(loadRecoveryQuestion, 950);
+            }
+        }
+
+        // ------------------------------------------
+        // 7. หน้าจอสรุปผล (END SCREEN)
+        // ------------------------------------------
+        function endGame() {
+            isAnswering = false;
+            clearInterval(timerInterval); // หยุดตัวจับเวลาทั้งหมดเมื่อจบเกม
+            playSoundEffect('win');
+            const gameScreen = document.getElementById('gameScreen');
+            gameScreen.classList.add('hidden');
+            gameScreen.classList.remove('flex');
+
+            document.getElementById('endScreen').classList.remove('hidden');
+
+            document.getElementById('finalScoreText').textContent = score.toLocaleString();
+            document.getElementById('finalHpText').textContent = `${hp} / 100`;
+            document.getElementById('finalCorrectText').textContent = `${correctCount} / ${gameTurns.length}`;
+
+            // ประเมินยศ/ตำแหน่งตามผลงาน
+            const badgeIcon = document.getElementById('endBadgeIcon');
+            const rankTitle = document.getElementById('endRankTitle');
+            const rankDesc = document.getElementById('endRankDesc');
+
+            if (correctCount >= 9 && hp >= 70) {
+                badgeIcon.textContent = "👑";
+                rankTitle.textContent = "สุดยอดเจ้าหญิง/เจ้าชายผู้พิทักษ์ไซเบอร์";
+                rankDesc.textContent = "สุดยอดไปเลย! เธอมีไหวพริบในการรู้เท่าทันภัยออนไลน์ที่ยอดเยี่ยมและปกป้องระบบได้สมบูรณ์แบบ!";
+            } else if (correctCount >= 7) {
+                badgeIcon.textContent = "🦄";
+                rankTitle.textContent = "ผู้พิทักษ์ไซเบอร์ระดับมือโปร";
+                rankDesc.textContent = "เก่งมากๆ เลย! เธอรู้ทันมอนสเตอร์ตัวป่วนส่วนใหญ่และรับมือสถานการณ์วิกฤตได้อย่างมีสติ";
+            } else if (correctCount >= 5) {
+                badgeIcon.textContent = "🐱";
+                rankTitle.textContent = "ผู้พิทักษ์ไซเบอร์ฝึกหัดแสนขยัน";
+                rankDesc.textContent = "ผ่านภารกิจได้สำเร็จ! ลองทบทวนจุดอ่อนของมอนสเตอร์บางตัวเพื่อเพิ่มความแม่นยำในรอบหน้านะ";
+            } else {
+                badgeIcon.textContent = "🧸";
+                rankTitle.textContent = "หน่วยกู้ใจน้องเซิร์ฟเวอร์";
+                rankDesc.textContent = "แม้จะเจอพายุป่วนอย่างหนักแต่เธอก็สู้จนจบด่าน! ลองเล่นอีกครั้งเพื่อฝึกสกิลการป้องกันให้แกร่งขึ้นนะ";
+            }
+
+            // แสดงรายการข้อที่ตอบผิดเพื่อทบทวน (ถ้ามี)
+            const reviewBox = document.getElementById('reviewMistakesBox');
+            const mistakesList = document.getElementById('mistakesList');
+            mistakesList.innerHTML = '';
+
+            if (missedTurns.length > 0) {
+                reviewBox.classList.remove('hidden');
+                missedTurns.forEach(item => {
+                    const li = document.createElement('li');
+                    li.className = "bg-white/80 p-2.5 rounded-xl border border-rose-100";
+                    li.innerHTML = `<span class="font-bold text-rose-600">ด่านที่ ${item.turn} (${item.monster}):</span> ควรใช้ <span class="font-semibold text-emerald-600">${item.correctAnswer}</span>`;
+                    mistakesList.appendChild(li);
+                });
+            } else {
+                reviewBox.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
